@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LOGER Logística · Gente que move. Logística que transforma.</title>
+  <meta name="description" content="Intralogística B2B: unimos pessoas, tecnologia e inteligência para transformar a operação da sua empresa.">
+  <meta name="theme-color" content="#0b2a5e">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- Símbolos reutilizáveis (logo e ícones) -->
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="logo-mark" viewBox="0 0 64 64">
+    <path d="M14 6v34a12 12 0 0 0 12 12" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="40" cy="28" r="12" fill="none" stroke="currentColor" stroke-width="7"/>
+    <path d="M52 28v14a16 16 0 0 1-16 16h-6" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="52" cy="9" r="4.5" fill="#2f8fe0"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 17.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M15 14.2c2.6-.3 4.8 1.2 5.4 4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 11h5M10 14.5h5M10 18h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m7 15 4-4 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z" fill="currentColor"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M6.9 8.8H4V20h2.9zM5.4 4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM20 13.6c0-3-1.6-4.9-4.2-4.9-1.4 0-2.4.8-2.8 1.5V8.8h-2.8V20h2.9v-5.6c0-1.5.7-2.5 2-2.5s1.9 1 1.9 2.5V20H20z" fill="currentColor"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+</svg>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="topo">
+  <div class="container header-inner">
+    <a class="logo" href="#topo" aria-label="LOGER Logística, página inicial">
+      <svg class="logo-mark"><use href="#logo-mark"/></svg>
+      <span class="logo-text"><strong>LOGER</strong><small>LOGÍSTICA</small></span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Menu principal">
+      <ul>
+        <li class="has-sub"><button type="button" aria-expanded="false">Quem Somos <svg><use href="#i-chevron"/></svg></button>
+          <ul class="sub"><li><a href="#sobre">Sobre nós</a></li><li><a href="#sobre">Nossa história</a></li><li><a href="#rodape">Certificações</a></li></ul></li>
+        <li class="has-sub"><button type="button" aria-expanded="false">Segurança <svg><use href="#i-chevron"/></svg></button>
+          <ul class="sub"><li><a href="#rodape">Cultura de prevenção</a></li><li><a href="#rodape">Segurança na operação</a></li></ul></li>
+        <li class="has-sub"><button type="button" aria-expanded="false">Nossos Negócios <svg><use href="#i-chevron"/></svg></button>
+          <ul class="sub"><li><a href="#negocios">Intralogística</a></li><li><a href="#negocios">Data Driven</a></li><li><a href="#negocios">Consultoria logística</a></li><li><a href="#negocios">Mão de obra especializada</a></li></ul></li>
+        <li class="has-sub"><button type="button" aria-expanded="false">Sustentabilidade <svg><use href="#i-chevron"/></svg></button>
+          <ul class="sub"><li><a href="#rodape">Meio ambiente</a></li><li><a href="#acao-social">Ação social</a></li></ul></li>
+        <li class="has-sub"><button type="button" aria-expanded="false">Ética e Compliance <svg><use href="#i-chevron"/></svg></button>
+          <ul class="sub"><li><a href="#rodape">Governança e integridade</a></li><li><a href="#rodape">Nossos princípios</a></li><li><a href="#rodape">Código de conduta</a></li><li><a href="#rodape">Canal de ética</a></li></ul></li>
+        <li class="has-sub"><button type="button" aria-expanded="false">Inovação <svg><use href="#i-chevron"/></svg></button>
+          <ul class="sub"><li><a href="#eloger">eLoger</a></li></ul></li>
+        <li class="has-sub"><button type="button" aria-expanded="false">Trabalhe Conosco <svg><use href="#i-chevron"/></svg></button>
+          <ul class="sub"><li><a href="#rodape">Vagas abertas</a></li><li><a href="#rodape">Cadastre seu currículo</a></li></ul></li>
+        <li><a href="#noticias">Notícias</a></li>
+        <li><a href="#comercial">Contato</a></li>
+      </ul>
+    </nav>
+
+    <button class="btn btn-primary btn-search" type="button" data-open-search>
+      <svg><use href="#i-search"/></svg><span>Buscar</span>
+    </button>
+    <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Busca -->
+<div class="search-overlay" id="search" role="dialog" aria-modal="true" aria-label="Buscar no site" hidden>
+  <form class="search-box" action="#" onsubmit="return false">
+    <svg><use href="#i-search"/></svg>
+    <input type="search" placeholder="O que você procura?" aria-label="Buscar">
+    <button type="button" class="search-close" data-close-search aria-label="Fechar busca">×</button>
+  </form>
+</div>
+
+<main id="conteudo">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <img class="hero-photo" src="assets/img/hero-worker.jpg" alt="Colaboradora da LOGER com capacete branco e uniforme azul" width="760" height="1000">
+  <div class="container hero-inner">
+    <div class="hero-copy reveal">
+      <p class="eyebrow eyebrow-light">Intralogística B2B</p>
+      <h1>Gente que move. Logística que transforma.</h1>
+      <p class="hero-lead">Unimos pessoas, tecnologia e inteligência para transformar a operação da sua empresa.</p>
+      <a class="btn btn-primary btn-lg" href="#sobre">Conheça a LOGER <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="hero-badges reveal">
+      <li><span class="ico"><svg><use href="#i-shield"/></svg></span>Segurança na operação</li>
+      <li><span class="ico"><svg><use href="#i-phone"/></svg></span>Tecnologia integrada</li>
+      <li><span class="ico"><svg><use href="#i-people"/></svg></span>Pessoas e processos</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section class="section about" id="sobre">
+  <div class="container split">
+    <div class="reveal">
+      <p class="eyebrow">Uma empresa brasileira · desde 2005</p>
+      <h2 class="display">A inteligência por trás de cada operação.</h2>
+    </div>
+    <div class="about-text reveal">
+      <p>Somos especialistas em intralogística e supply chain. Unimos pessoas, engenharia de processos e tecnologia para desenvolver soluções que acompanham as necessidades de cada negócio.</p>
+      <a class="link-arrow" href="#negocios">Conheça a LOGER <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOSSOS NEGÓCIOS ============ -->
+<section class="section business" id="negocios">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Nossos negócios</p>
+        <h2 class="display">Soluções para sua operação.</h2>
+      </div>
+      <p class="section-lead">Da execução à análise de dados: conheça as frentes que podem apoiar a sua empresa.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-media"><img src="assets/img/neg-1.jpg" alt="Colaboradores com capacete e colete em um armazém" loading="lazy"><span class="num">01</span></div>
+        <div class="card-body">
+          <h3>Intralogística</h3>
+          <p>Gestão da logística interna em indústrias, armazéns e centros de distribuição.</p>
+          <a class="card-link" href="#como-trabalhamos">Conhecer solução <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="card-media"><img src="assets/img/neg-2.jpg" alt="Telas do aplicativo eLoger" loading="lazy"><span class="num">02</span></div>
+        <div class="card-body">
+          <h3>Data Driven</h3>
+          <p>Dados e indicadores que dão visibilidade à operação e apoiam decisões.</p>
+          <a class="card-link" href="#eloger">Conhecer solução <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="card-media"><img src="assets/img/neg-3.jpg" alt="Consultores analisando fluxos de trabalho" loading="lazy"><span class="num">03</span></div>
+        <div class="card-body">
+          <h3>Consultoria logística</h3>
+          <p>Diagnóstico, engenharia logística e melhoria dos fluxos de trabalho.</p>
+          <a class="card-link" href="#como-trabalhamos">Conhecer solução <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="card-media"><img src="assets/img/neg-4.jpg" alt="Equipe trabalhando em uma linha de separação" loading="lazy"><span class="num">04</span></div>
+        <div class="card-body">
+          <h3>Mão de obra especializada</h3>
+          <p>Equipes dimensionadas para as atividades e a dinâmica de cada operação.</p>
+          <a class="card-link" href="#comercial">Conhecer solução <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO TRABALHAMOS ============ -->
+<section class="section process" id="como-trabalhamos">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Como trabalhamos</p>
+        <h2 class="display">Da necessidade à melhoria contínua.</h2>
+      </div>
+      <p class="section-lead">Um percurso estruturado para entender a realidade do cliente, implantar a solução e acompanhar sua evolução.</p>
+    </div>
+    <ol class="steps reveal">
+      <li><span class="num">01</span><h3>Entendimento</h3><p>Conhecer o cenário, as necessidades e as oportunidades.</p></li>
+      <li><span class="num">02</span><h3>Construção</h3><p>Definir escopo, recursos e solução junto ao cliente.</p></li>
+      <li><span class="num">03</span><h3>Implantação</h3><p>Organizar a transição e acompanhar a estabilização.</p></li>
+      <li><span class="num">04</span><h3>Melhoria contínua</h3><p>Medir, analisar dados e aprimorar processos.</p></li>
+      <li class="is-highlight"><span class="num">05</span><h3>Geração de valor</h3><p>Acompanhar resultados e identificar novas oportunidades.</p></li>
+    </ol>
+    <a class="link-arrow reveal" href="#negocios">Explore nossas soluções <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ eLOGER (animação no scroll) ============ -->
+<section class="eloger" id="eloger">
+  <div class="container eloger-head">
+    <h2 class="display-light reveal">Toda a sua intralogística na palma da mão.</h2>
+    <p class="eloger-tag reveal">Pessoas, dados e processos conectados em um só lugar.<span></span></p>
+  </div>
+
+  <div class="eloger-track">
+    <div class="eloger-stage">
+      <div class="container eloger-grid">
+
+        <!-- Textos da esquerda (trocam com o scroll) -->
+        <div class="eloger-left">
+          <div class="stage-text is-active" data-stage="0">
+            <span class="tile"><svg><use href="#i-phone"/></svg></span>
+            <h3>Sua operação em um só app.</h3>
+            <p>Da execução à decisão, acompanhe atividades e dados com clareza no dia a dia.</p>
+            <a class="link-arrow" href="#comercial">Conheça o eLoger <svg><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+          <div class="stage-text" data-stage="1">
+            <span class="tile"><svg><use href="#i-chart"/></svg></span>
+            <h3>Mais controle para sua operação, desde o início.</h3>
+            <p>Mais visibilidade para acompanhar os processos, analisar resultados e apoiar decisões.</p>
+            <a class="link-arrow" href="#comercial">Conheça a tecnologia <svg><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Celular + mão em SVG com camadas -->
+        <div class="eloger-device" aria-hidden="true">
+          <svg class="hand-phone" viewBox="0 0 420 640" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#e9b892"/><stop offset=".55" stop-color="#d79d74"/><stop offset="1" stop-color="#b97d57"/>
+              </linearGradient>
+              <linearGradient id="skinFinger" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f0c29d"/><stop offset=".6" stop-color="#d9a07a"/><stop offset="1" stop-color="#bf8360"/>
+              </linearGradient>
+              <linearGradient id="skinThumb" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#c98d66"/><stop offset=".45" stop-color="#eebd98"/><stop offset="1" stop-color="#d49a73"/>
+              </linearGradient>
+              <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#101c33"/><stop offset="1" stop-color="#0a1322"/>
+              </linearGradient>
+              <linearGradient id="flux" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1d4fa3"/><stop offset="1" stop-color="#12306a"/>
+              </linearGradient>
+              <linearGradient id="bezel" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#5d6678"/><stop offset=".5" stop-color="#2a3140"/><stop offset="1" stop-color="#5d6678"/>
+              </linearGradient>
+              <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0b1a33" stop-opacity=".28"/><stop offset="1" stop-color="#0b1a33" stop-opacity="0"/></radialGradient>
+            </defs>
+
+            <!-- camada 1: palma (atrás do celular) -->
+            <g id="hp-hand-back">
+              <path d="M150 700 L150 455 C150 400 176 352 214 318 L318 236 C352 212 392 226 396 268 L398 330 C400 372 392 420 380 462 C366 520 344 560 336 700 Z" fill="url(#skin)"/>
+              <path d="M338 700 C346 600 360 560 372 520" fill="none" stroke="#b57a55" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <!-- camada 2: celular -->
+            <g id="hp-phone">
+              <ellipse cx="210" cy="402" rx="110" ry="14" fill="url(#shadow)"/>
+              <rect x="118" y="18" width="184" height="376" rx="32" fill="url(#bezel)"/>
+              <rect x="122" y="22" width="176" height="368" rx="29" fill="#0c0f16"/>
+              <rect x="128" y="28" width="164" height="356" rx="24" fill="url(#screen)"/>
+              <rect x="186" y="37" width="48" height="13" rx="6.5" fill="#000"/>
+              <text x="142" y="84" class="ph-menu">Menu</text>
+              <text x="142" y="102" class="ph-title">Para onde vamos ?</text>
+              <rect x="140" y="114" width="140" height="56" rx="9" fill="url(#flux)"/>
+              <text x="150" y="137" class="ph-card">FLUXOS</text>
+              <text x="150" y="149" class="ph-small">Modelos, checklists e</text>
+              <text x="150" y="157" class="ph-small">execuções em andamento</text>
+              <path d="M262 136h9M262 141h9M262 146h9" stroke="#8fb1e8" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- grade de atalhos -->
+              <g class="ph-ico" transform="translate(150 190)"><path d="M0 0h9l5 5v14H0z M4 11h6M7 8v6"/></g>
+              <text x="150" y="224" class="ph-label">Cadastro</text><text x="150" y="233" class="ph-sub">Novo cadastro no sistema</text>
+              <g class="ph-ico" transform="translate(222 190)"><path d="M8 0 16 16H0z M8 6v5M8 13.5v.5"/></g>
+              <text x="222" y="224" class="ph-label">Ocorrências</text><text x="222" y="233" class="ph-sub">Acompanhe e registre</text>
+              <g class="ph-ico" transform="translate(150 256)"><path d="M0 0h14v19H0z M3 6h8M3 10h8M3 14h5"/></g>
+              <text x="150" y="290" class="ph-label">Resumo execução</text><text x="150" y="299" class="ph-sub">Resumo dos fluxos</text>
+              <g class="ph-ico" transform="translate(226 256)"><circle cx="5" cy="5" r="3.5"/><circle cx="12" cy="3.5" r="2.5"/><path d="M0 18c0-5 2.5-7 5-7s5 2 5 7M10 10c3 0 5 2 5 6"/></g>
+              <text x="226" y="290" class="ph-label">Pessoas</text><text x="226" y="299" class="ph-sub">Equipes e operadores</text>
+              <rect x="136" y="52" width="2" height="310" rx="1" fill="#2d5bb0" opacity=".7"/>
+              <rect x="186" y="372" width="48" height="4" rx="2" fill="#3b4558"/>
+            </g>
+
+            <!-- camada 3: polegar e dedos (na frente) -->
+            <g id="hp-hand-front">
+              <g id="hp-thumb">
+                <rect x="138" y="312" width="44" height="170" rx="22" fill="url(#skinThumb)"/>
+                <rect x="145" y="318" width="24" height="30" rx="11" fill="#f6d6bd" opacity=".75"/>
+                <path d="M148 392c8 4 18 4 28 0" fill="none" stroke="#a9704d" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g class="hp-finger" data-i="0" data-base="376,228">
+                <rect x="286" y="211" width="100" height="34" rx="17" fill="url(#skinFinger)"/>
+                <rect x="290" y="216" width="20" height="23" rx="10" fill="#f6d6bd" opacity=".7"/>
+                <path d="M330 217v22" stroke="#a9704d" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g class="hp-finger" data-i="1" data-base="378,270">
+                <rect x="282" y="252" width="106" height="36" rx="18" fill="url(#skinFinger)"/>
+                <rect x="286" y="257" width="21" height="25" rx="10.5" fill="#f6d6bd" opacity=".7"/>
+                <path d="M328 258v24" stroke="#a9704d" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g class="hp-finger" data-i="2" data-base="378,312">
+                <rect x="285" y="295" width="103" height="35" rx="17.5" fill="url(#skinFinger)"/>
+                <rect x="289" y="300" width="20" height="24" rx="10" fill="#f6d6bd" opacity=".7"/>
+                <path d="M330 301v23" stroke="#a9704d" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g class="hp-finger" data-i="3" data-base="374,352">
+                <rect x="290" y="337" width="94" height="31" rx="15.5" fill="url(#skinFinger)"/>
+                <rect x="294" y="341" width="18" height="22" rx="9" fill="#f6d6bd" opacity=".7"/>
+                <path d="M332 342v21" stroke="#a9704d" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Pontos da direita (acendem com o scroll) -->
+        <ul class="eloger-features">
+          <li data-at="0.10"><svg><use href="#i-doc"/></svg><span>Gestão de processos online e registros sem papel.</span></li>
+          <li data-at="0.32"><svg><use href="#i-pulse"/></svg><span>Inteligência logística com indicadores e evidências.</span></li>
+          <li data-at="0.54"><svg><use href="#i-chart"/></svg><span>Data Driven e dashboards para decisões com clareza.</span></li>
+          <li data-at="0.76"><svg><use href="#i-people"/></svg><span>Gestão integrada de pessoas, processos e resultados.</span></li>
+        </ul>
+      </div>
+      <div class="eloger-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AÇÃO SOCIAL ============ -->
+<section class="section social" id="acao-social">
+  <div class="container split social-grid">
+    <div class="reveal">
+      <p class="eyebrow">Ação social</p>
+      <h2 class="display">Nosso compromisso vai além da logística</h2>
+      <p class="lead">Conheça a atuação da LOGER no cuidado com espaços públicos e na conscientização ambiental.</p>
+      <a class="btn btn-primary btn-lg" href="#noticias">Saiba mais <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="gallery reveal">
+      <img class="g-main" src="assets/img/social-1.jpg" alt="Voluntários da LOGER pintando um brinquedo de parque" loading="lazy">
+      <img src="assets/img/social-2.jpg" alt="Voluntário pintando banco de azul e amarelo" loading="lazy">
+      <img src="assets/img/social-3.jpg" alt="Voluntário da LOGER restaurando mobiliário de praça" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMERCIAL ============ -->
+<section class="section cta-wrap" id="comercial">
+  <div class="container">
+    <div class="cta reveal">
+      <div>
+        <p class="eyebrow eyebrow-light">Comercial</p>
+        <h2>Vamos falar sobre sua operação?</h2>
+        <p>Conte quais processos sua empresa quer melhorar.</p>
+      </div>
+      <a class="btn btn-white" href="mailto:comercial@exemplo.com.br">Fale com nosso comercial <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTÍCIAS ============ -->
+<section class="section news" id="noticias">
+  <div class="container">
+    <h2 class="display reveal">Fique por dentro da LOGER</h2>
+    <div class="carousel reveal">
+      <button class="car-btn prev" type="button" aria-label="Notícias anteriores"><svg><use href="#i-chevron"/></svg></button>
+      <div class="car-track" tabindex="0">
+        <article class="news-card"><a href="#noticias"><img src="assets/img/news-1.jpg" alt="Voluntário pintando banco de praça" loading="lazy"><time datetime="2025-12-15">15/12/2025</time><h3>Mudança do clima: por que agir agora</h3></a></article>
+        <article class="news-card"><a href="#noticias"><img src="assets/img/news-2.jpg" alt="Dois colaboradores conversando em um armazém" loading="lazy"><time datetime="2025-12-03">03/12/2025</time><h3>Ergonomia operacional: produtividade e segurança</h3></a></article>
+        <article class="news-card"><a href="#noticias"><img src="assets/img/news-3.jpg" alt="Colaboradores com colete caminhando no pátio" loading="lazy"><time datetime="2025-11-04">04/11/2025</time><h3>Riscos Ocupacionais: reconhecer para prevenir</h3></a></article>
+        <article class="news-card"><a href="#noticias"><img src="assets/img/neg-3.jpg" alt="Consultores analisando fluxos de trabalho" loading="lazy"><time datetime="2025-10-20">20/10/2025</time><h3>Engenharia de processos na prática</h3></a></article>
+        <article class="news-card"><a href="#noticias"><img src="assets/img/neg-2.jpg" alt="Telas do aplicativo eLoger" loading="lazy"><time datetime="2025-09-30">30/09/2025</time><h3>eLoger: operação sem papel de ponta a ponta</h3></a></article>
+      </div>
+      <button class="car-btn next" type="button" aria-label="Próximas notícias"><svg><use href="#i-chevron"/></svg></button>
+    </div>
+    <div class="center reveal"><a class="btn btn-primary btn-caps" href="#noticias">Todas as notícias <svg><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="site-footer" id="rodape">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h4>Certificação</h4>
+        <div class="iso-badge"><span><small>CERTIFIED</small>ISO 9001</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h4>Acompanhe a LOGER</h4>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h5><a href="#sobre">Sobre nós</a></h5>
+          <h5>Nossos negócios</h5>
+          <ul><li><a href="#negocios">Intralogística</a></li><li><a href="#negocios">Data Driven</a></li><li><a href="#negocios">Consultoria logística</a></li><li><a href="#negocios">Mão de obra especializada</a></li></ul>
+          <h5>Segurança</h5>
+          <ul><li><a href="#">Cultura de prevenção</a></li><li><a href="#">Segurança na operação</a></li></ul>
+        </div>
+        <div>
+          <h5>Sustentabilidade</h5>
+          <ul><li><a href="#">Meio ambiente</a></li><li><a href="#acao-social">Ação social</a></li></ul>
+          <h5>Ética e compliance</h5>
+          <ul><li><a href="#">Governança e integridade</a></li><li><a href="#">Nossos princípios</a></li><li><a href="#">Código de conduta</a></li><li><a href="#">Canal de ética</a></li></ul>
+        </div>
+        <div>
+          <h5>Inovação</h5>
+          <ul><li><a href="#eloger">eLoger</a></li></ul>
+          <h5><a href="#">Trabalhe conosco</a></h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <a class="privacy" href="#">Aviso de privacidade</a>
+      <div class="footer-row">
+        <div class="footer-logo">
+          <a class="logo" href="#topo" aria-label="LOGER Logística"><svg class="logo-mark"><use href="#logo-mark"/></svg><span class="logo-text"><strong>LOGER</strong><small>LOGÍSTICA</small></span></a>
+          <p>© 2026 LOGER Logística</p>
+        </div>
+        <address><svg><use href="#i-pin"/></svg><span><strong>Sede · Itupeva, SP</strong>Travessa Maria Clara Almeida Santos, 70</span></address>
+        <a class="to-top" href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
