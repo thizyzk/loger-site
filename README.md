@@ -37,7 +37,7 @@ Está em `assets/js/main.js`, função `render(p)`. `p` vai de 0 a 1 conforme vo
 - 0.34 → 0.92: polegar e os quatro dedos fecham, um de cada vez, até encostar na borda.
 - Os textos da esquerda trocam na metade e os pontos da direita acendem em sequência.
 
-A mão e o celular são um SVG em 3 camadas dentro do `index.html` (palma atrás, celular no meio, dedos na frente). Para trocar por imagens reais, mantenha os ids `hp-hand-back`, `hp-phone`, `hp-thumb` e `.hp-finger` e coloque `<image>` dentro de cada grupo. A duração do efeito é a altura de `.eloger-track` no CSS (340vh no desktop, 300vh no celular). Quem usa "reduzir movimento" no sistema vê a mão já fechada.
+A mão é recortada da foto original do site (`assets/img/hand/`), em camadas: `back.webp` (palma), `finger0` a `finger3` (os quatro dedos da esquerda) e `thumb.webp` (polegar). O celular é SVG, na frente da palma. Cada dedo e o polegar se afastam um pouco da borda e voltam até encostar. Para ajustar a abertura, mude `FINGER_SHIFT`, `FINGER_ANGLE`, `THUMB_SHIFT` e `THUMB_ANGLE` em `main.js`. A duração do efeito é a altura de `.eloger-track` no CSS (340vh no desktop, 300vh no celular). Quem usa "reduzir movimento" no sistema vê a mão já fechada.
 
 ## Imagens: trocar pelas originais
 

@@ -87,45 +87,41 @@
   if (!trackEl) return;
   var stage = trackEl.querySelector('.eloger-stage');
   var phone = document.getElementById('hp-phone');
-  var handBack = document.getElementById('hp-hand-back');
-  var handFront = document.getElementById('hp-hand-front');
+  var hand = document.getElementById('hp-hand');
   var thumb = document.getElementById('hp-thumb');
+  var pv = function (el) { return el.getAttribute('data-pivot').split(',').map(Number); };
+  var thumbPivot = pv(thumb);
   var fingers = Array.prototype.map.call(document.querySelectorAll('.hp-finger'), function (g) {
-    var b = g.getAttribute('data-base').split(',').map(Number);
-    return { el: g, bx: b[0], by: b[1], i: +g.getAttribute('data-i') };
+    return { el: g, p: pv(g), i: +g.getAttribute('data-i') };
   });
   var texts = document.querySelectorAll('.stage-text');
   var feats = Array.prototype.slice.call(document.querySelectorAll('.eloger-features li'));
   var bar = document.querySelector('.eloger-progress');
 
-  // Ângulos (graus). Dedos: 0 = encostado na borda do celular; aberto = apontando para cima/fora.
-  var FINGER_OPEN = 128, THUMB_OPEN = -58, THUMB_CLOSED = -12;
-  var THUMB_PIVOT = [160, 482];
+  // Dedos e polegar são recortes da foto original. Aberto = afastados da borda; 0 = encostados no celular.
+  var FINGER_SHIFT = -16, FINGER_ANGLE = -8, THUMB_SHIFT = 8, THUMB_ANGLE = 12;
 
   var last = -1;
   function render(p) {
     if (Math.abs(p - last) < .0005) return;
     last = p;
 
-    // 1) O celular desce até a palma (0 → 0.55)
+    // 1) O celular desce até a mão (0 → 0.55)
     var drop = ease(range(p, 0, .55));
-    phone.setAttribute('transform', 'translate(0 ' + (-90 + 90 * drop).toFixed(2) + ')');
+    phone.setAttribute('transform', 'translate(0 ' + (-40 + 40 * drop).toFixed(2) + ')');
 
     // 2) A mão sobe de baixo da tela (0 → 0.4)
     var rise = ease(range(p, 0, .4));
-    var handY = (300 * (1 - rise)).toFixed(2);
-    handBack.setAttribute('transform', 'translate(0 ' + handY + ')');
+    hand.setAttribute('transform', 'translate(0 ' + (260 * (1 - rise)).toFixed(2) + ')');
 
-    // 3) Os dedos fecham um por um até tocar a borda (0.38 → 0.92)
+    // 3) Os dedos fecham um por um até encostar na borda (0.36 → 0.9)
     fingers.forEach(function (f) {
-      var a = f.i * .07;
-      var c = ease(range(p, .38 + a, .72 + a));
-      var ang = FINGER_OPEN * (1 - c);
-      f.el.setAttribute('transform', 'rotate(' + ang.toFixed(2) + ' ' + f.bx + ' ' + f.by + ')');
+      var a = f.i * .06;
+      var o = 1 - ease(range(p, .36 + a, .72 + a));
+      f.el.setAttribute('transform', 'translate(' + (FINGER_SHIFT * o).toFixed(2) + ' 0) rotate(' + (FINGER_ANGLE * o).toFixed(2) + ' ' + f.p[0] + ' ' + f.p[1] + ')');
     });
-    var tc = ease(range(p, .34, .7));
-    thumb.setAttribute('transform', 'rotate(' + (THUMB_OPEN + (THUMB_CLOSED - THUMB_OPEN) * tc).toFixed(2) + ' ' + THUMB_PIVOT[0] + ' ' + THUMB_PIVOT[1] + ')');
-    handFront.setAttribute('transform', 'translate(0 ' + handY + ')');
+    var to = 1 - ease(range(p, .32, .7));
+    thumb.setAttribute('transform', 'translate(' + (THUMB_SHIFT * to).toFixed(2) + ' 0) rotate(' + (THUMB_ANGLE * to).toFixed(2) + ' ' + thumbPivot[0] + ' ' + thumbPivot[1] + ')');
 
     // Textos e pontos que acompanham o scroll
     var stageIdx = p < .5 ? 0 : 1;
