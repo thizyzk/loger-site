@@ -99,7 +99,7 @@
   var bar = document.querySelector('.eloger-progress');
 
   // Dedos e polegar são recortes da foto original. Aberto = afastados da borda; 0 = encostados no celular.
-  var FINGER_SHIFT = -16, FINGER_ANGLE = -8, THUMB_SHIFT = 8, THUMB_ANGLE = 12;
+  var FINGER_SHIFT = -9, FINGER_ANGLE = -5, THUMB_SHIFT = 6, THUMB_ANGLE = 7;
 
   var last = -1;
   function render(p) {
