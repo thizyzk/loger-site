@@ -108,7 +108,7 @@
 
     // 1) O celular desce até a mão (0 → 0.55)
     var drop = ease(range(p, 0, .55));
-    phone.setAttribute('transform', 'translate(0 ' + (-40 + 40 * drop).toFixed(2) + ')');
+    phone.setAttribute('transform', 'translate(0 ' + (-24 + 24 * drop).toFixed(2) + ')');
 
     // 2) A mão sobe de baixo da tela (0 → 0.4)
     var rise = ease(range(p, 0, .4));
@@ -117,7 +117,7 @@
     // 3) Os dedos fecham um por um até encostar na borda (0.36 → 0.9)
     fingers.forEach(function (f) {
       var a = f.i * .06;
-      var o = 1 - ease(range(p, .36 + a, .72 + a));
+      var o = (f.i === 3 ? .35 : 1) * (1 - ease(range(p, .36 + a, .72 + a)));
       f.el.setAttribute('transform', 'translate(' + (FINGER_SHIFT * o).toFixed(2) + ' 0) rotate(' + (FINGER_ANGLE * o).toFixed(2) + ' ' + f.p[0] + ' ' + f.p[1] + ')');
     });
     var to = 1 - ease(range(p, .32, .7));

@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -92,7 +92,6 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   <img class="hero-photo" src="assets/img/hero-worker.jpg" alt="Colaboradora da LOGER com capacete branco e uniforme azul" width="760" height="1000">
   <div class="container hero-inner">
     <div class="hero-copy reveal">
@@ -220,7 +219,7 @@
 
         <!-- Celular + mão em SVG com camadas -->
         <div class="eloger-device" aria-hidden="true">
-          <svg class="hand-phone" viewBox="0 0 420 472" preserveAspectRatio="xMidYMax meet">
+          <svg class="hand-phone" viewBox="36 0 360 610" preserveAspectRatio="xMidYMax meet">
             <defs>
               <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101c33"/><stop offset="1" stop-color="#0a1322"/></linearGradient>
               <linearGradient id="flux" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4fa3"/><stop offset="1" stop-color="#12306a"/></linearGradient>
@@ -229,12 +228,12 @@
 
             <!-- camadas da mão (recortadas da foto original): palma atrás, dedos e polegar que fecham -->
             <g id="hp-hand">
-              <g id="hp-hand-back"><image href="assets/img/hand/back.webp" x="110.0" y="286.33" width="276.0" height="185.67" preserveAspectRatio="none"/></g>
-                <g class="hp-finger" data-i="3" data-pivot="118,462.4"><image href="assets/img/hand/finger3.webp" x="51.67" y="423.67" width="108.67" height="48.33" preserveAspectRatio="none"/></g>
-                <g class="hp-finger" data-i="2" data-pivot="118,389.6"><image href="assets/img/hand/finger2.webp" x="46.0" y="346.0" width="111.33" height="87.33" preserveAspectRatio="none"/></g>
-                <g class="hp-finger" data-i="1" data-pivot="118,313.3"><image href="assets/img/hand/finger1.webp" x="54.33" y="268.33" width="103.67" height="90.33" preserveAspectRatio="none"/></g>
-                <g class="hp-finger" data-i="0" data-pivot="118,208.5"><image href="assets/img/hand/finger0.webp" x="69.67" y="148.67" width="88.67" height="132.33" preserveAspectRatio="none"/></g>
-              <g id="hp-thumb" data-pivot="330,297.5"><image href="assets/img/hand/thumb.webp" x="263.33" y="120.33" width="109.0" height="194.67" preserveAspectRatio="none"/></g>
+              <g id="hp-hand-back"><image href="assets/img/hand/back.webp" x="56.33" y="264.0" width="330.0" height="449.67" preserveAspectRatio="none"/></g>
+                <g class="hp-finger" data-i="3" data-pivot="118,462.4"><image href="assets/img/hand/finger3.webp" x="51.67" y="423.67" width="109.0" height="48.33" preserveAspectRatio="none"/></g>
+                <g class="hp-finger" data-i="2" data-pivot="118,389.6"><image href="assets/img/hand/finger2.webp" x="45.67" y="345.67" width="112.0" height="88.0" preserveAspectRatio="none"/></g>
+                <g class="hp-finger" data-i="1" data-pivot="118,313.3"><image href="assets/img/hand/finger1.webp" x="54.33" y="268.0" width="104.0" height="91.0" preserveAspectRatio="none"/></g>
+                <g class="hp-finger" data-i="0" data-pivot="118,208.5"><image href="assets/img/hand/finger0.webp" x="69.33" y="148.33" width="89.33" height="133.0" preserveAspectRatio="none"/></g>
+              <g id="hp-thumb" data-pivot="330,297.5"><image href="assets/img/hand/thumb.webp" x="263.33" y="120.0" width="109.33" height="197.0" preserveAspectRatio="none"/></g>
             </g>
 
             <!-- celular (na frente da palma, como na foto) -->
@@ -287,6 +286,11 @@
       <p class="eyebrow">Ação social</p>
       <h2 class="display">Nosso compromisso vai além da logística</h2>
       <p class="lead">Conheça a atuação da LOGER no cuidado com espaços públicos e na conscientização ambiental.</p>
+      <ul class="social-tags">
+        <li><svg><use href="#i-people"/></svg>Voluntariado</li>
+        <li><svg><use href="#i-pin"/></svg>Espaços públicos</li>
+        <li><svg><use href="#i-shield"/></svg>Consciência ambiental</li>
+      </ul>
       <a class="btn btn-primary btn-lg" href="#noticias">Saiba mais <svg><use href="#i-arrow"/></svg></a>
     </div>
     <div class="gallery reveal">
@@ -338,7 +342,10 @@
     <div class="footer-top">
       <div class="footer-brand">
         <h4>Certificação</h4>
-        <div class="iso-badge"><span><small>CERTIFIED</small>ISO 9001</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <div class="iso-badge">
+          <svg class="iso-seal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="15.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2.2"/><path d="m17 24.5 4.5 4.5 9.5-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><small>Certified</small><strong>ISO 9001</strong></span>
+        </div>
         <h4>Acompanhe a LOGER</h4>
         <div class="socials">
           <a href="#" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
